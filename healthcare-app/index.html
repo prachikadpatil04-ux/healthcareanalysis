@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Health Assistant</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 400px;
+      padding: 25px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row input {
+  flex: 1;
+  min-width: 0;   /* 👈 THIS FIXES OVERFLOW */
+}
+    
+
+    .row input {
+      flex: 1;
+    }
+
+    input, textarea {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 80px;
+      resize: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    #response {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🤖 AI Health Assistant</h1>
+
+  <form id="supportForm">
+    <div class="row">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+    </div>
+
+    <textarea placeholder="Describe your symptoms..." required></textarea>
+
+    <button type="submit">Analyze</button>
+  </form>
+
+  <p id="response"></p>
+</div>
+
+<script>
+document.getElementById("supportForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let issue = document.querySelector("textarea").value.toLowerCase();
+  let response = "";
+
+  if(issue.includes("fever") || issue.includes("cold")) {
+    response = "🤒 Mild illness detected.";
+  } 
+  else if(issue.includes("emergency")) {
+    response = "⚠️ Contact emergency services!";
+  } 
+  else {
+    response = "✅ We will contact you soon.";
+  }
+
+  document.getElementById("response").innerText = response;
+});
+</script>
+
+</body>
+</html>
